@@ -1,0 +1,8 @@
+# Narration script: AI Vision Deck
+# Style: 3b1b
+# STATUS: Preview — narration coming (TTS blocked)
+
+Narrator: Narrator: From print manufacturing to intelligent automation.
+
+Narrator: Narrator: Cameras see defects. AI decides. Robots act. Zero waste.
+

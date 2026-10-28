@@ -1,0 +1,8 @@
+# Narration script: 68 Certification Bootcamps
+# Style: bbg
+# STATUS: Preview — narration coming (TTS blocked)
+
+Narrator: Narrator: Sixty-eight bootcamps. Every major certification. Fully interactive.
+
+Narrator: Narrator: Labs, simulations, terminal missions — not just reading, doing.
+

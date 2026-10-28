@@ -1,0 +1,8 @@
+# Narration script: IL-26 · Data Analyst Mastery
+# Style: 3b1b
+# STATUS: Preview — narration coming (TTS blocked)
+
+Narrator: Narrator: IL-26 takes you from raw data to senior-level analytics mastery.
+
+Narrator: Narrator: Follow the pipeline from messy raw data to boardroom-ready insights.
+

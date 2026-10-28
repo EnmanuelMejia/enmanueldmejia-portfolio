@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FDOT — Database Administrator · Interactive Demo · Enmanuel D. Mejia</title>
+<meta name="description" content="Interactive portfolio demo for FDOT Database Administrator (Ocoee): live SQL playground, KPI dashboard, schema explorer, migration & replication walkthroughs. Sample data only.">
+<link rel="canonical" href="https://enmanueldmejia.com/demos/fdot-dba/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FDOT — Database Administrator · Interactive Demo · Enmanuel D. Mejia">
+<meta property="og:description" content="Interactive portfolio demo for FDOT Database Administrator (Ocoee): live SQL playground, KPI dashboard, schema explorer, migration & replication walkthroughs. Sample data only.">
+<meta property="og:url" content="https://enmanueldmejia.com/demos/fdot-dba/">
+<meta property="og:image" content="https://enmanueldmejia.com/assets/og-enmanuel-d-mejia.7f099d3e90.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Enmanuel D. Mejia, cloud, DevOps, DevSecOps and software engineering portfolio">
+<meta property="og:site_name" content="Enmanuel D. Mejia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FDOT — Database Administrator · Interactive Demo · Enmanuel D. Mejia">
+<meta name="twitter:description" content="Interactive portfolio demo for FDOT Database Administrator (Ocoee): live SQL playground, KPI dashboard, schema explorer, migration & replication walkthroughs. Sample data only.">
+<meta name="twitter:image" content="https://enmanueldmejia.com/assets/og-enmanuel-d-mejia.7f099d3e90.jpg">
+<meta name="twitter:image:alt" content="Enmanuel D. Mejia, cloud, DevOps, DevSecOps and software engineering portfolio">
+<style>
+:root{--bg:#000;--ink:#f4f1ea;--dim:#9a968e;--line:#2c2c2c;--line2:#1c1c1c;--pink:#e8a7bf;--panel:#060606}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Arial Narrow",Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--pink);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px 80px}
+.micro{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.micro.pink{color:var(--pink)} .micro.white{color:var(--ink)}
+h1{font-size:clamp(34px,5.4vw,64px);line-height:.95;margin:10px 0 8px;letter-spacing:.01em;text-transform:uppercase;font-weight:800}
+h2{font-size:clamp(22px,3vw,34px);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+h3{font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 8px}
+p{color:#c9c5bd;line-height:1.55;font-size:15px}
+header{padding:34px 0 18px;border-bottom:1px solid var(--line)}
+.topstrip{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);margin-top:18px}
+.stat{flex:1 1 140px;padding:14px 16px;border-right:1px solid var(--line2)}
+.stat:last-child{border-right:0}.stat b{display:block;font-size:32px;line-height:1;font-weight:800}
+.stat span{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.stat b em{font-style:normal;color:var(--pink)}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+nav.toc a{border:1px solid var(--line);padding:8px 12px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+nav.toc a:hover{border-color:var(--pink);color:var(--pink);text-decoration:none}
+section{padding:38px 0 8px;border-bottom:1px solid var(--line2)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line2);border:1px solid var(--line);margin:16px 0}
+.cell{background:var(--panel);padding:16px;min-height:110px}
+.cell b.big{font-size:36px;display:block;line-height:1}
+.cell .micro{margin-top:6px;display:block}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);background:var(--panel);padding:18px;margin:16px 0}
+button,.btn{background:#000;color:var(--ink);border:1px solid #444;padding:9px 14px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-family:inherit}
+button:hover,.btn:hover{border-color:var(--pink);color:var(--pink)}
+button.on{border-color:var(--pink);color:var(--pink)}
+select,input{background:#000;color:var(--ink);border:1px solid #444;padding:8px;font-family:inherit;font-size:13px}
+textarea{width:100%;min-height:150px;background:#000;color:#f4f1ea;border:1px solid #333;padding:14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);text-align:left;border-bottom:1px solid var(--line);padding:8px}
+td{border-bottom:1px solid var(--line2);padding:7px 8px;color:#ddd9d1;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;max-height:420px;border:1px solid var(--line2)}
+pre{background:#000;border:1px solid var(--line2);padding:14px;overflow:auto;font-size:12.5px;line-height:1.55;color:#e8e4db}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.tag{display:inline-block;border:1px solid var(--pink);color:var(--pink);font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:3px 7px;margin-right:6px}
+.tag.grey{border-color:#444;color:var(--dim)}
+.row{display:flex;gap:14px;flex-wrap:wrap}.row>*{flex:1 1 300px}
+.kw{color:var(--pink)} .cm{color:#777}
+.step{border-left:2px solid var(--line);padding:10px 14px;margin:8px 0;color:var(--dim)}
+.step.active{border-left-color:var(--pink);color:var(--ink);background:#0a0a0a}
+.step.done{border-left-color:#555;color:#c9c5bd}
+.callout{border:1px solid var(--pink);padding:12px 14px;margin:12px 0;font-size:14px}
+.progress{height:3px;background:#222;margin:10px 0}.progress i{display:block;height:100%;background:var(--pink);transition:width .3s}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line2);margin:6px 0;cursor:pointer}
+.check input{margin-top:3px;accent-color:#e8a7bf}
+svg text{font-family:inherit}
+.erbox{cursor:pointer}.erbox rect{fill:#050505;stroke:#444}.erbox:hover rect,.erbox.sel rect{stroke:var(--pink)}
+.foot{color:var(--dim);font-size:12px;line-height:1.6}
+.badge{font-size:28px;font-weight:800}
+</style></head>
+<body><div class="wrap">
+<header>
+<div class="micro pink">Prepared for FDOT — Database Administrator · Ocoee, FL · Onsite · 8–12 Month Contract</div>
+<h1>Database<br>Administration,<br>Demonstrated Live.</h1>
+<p style="max-width:820px">An interactive working demo — not a slide deck. Run real SQL against a sample FDOT-flavored database in your browser, filter a live KPI dashboard, explore the schema, and walk step-by-step through migration, replication / distributor maintenance, and query optimization. <span class="tag">Sample data</span> Every dataset on this page is synthetic sample data, labeled as such, and every number below is computed from it in your browser.</p>
+<p class="micro white">Enmanuel D. Mejia &nbsp;·&nbsp; <a href="https://enmanueldmejia.com">enmanueldmejia.com</a> &nbsp;·&nbsp; <a href="https://interstitiumlabs.dev">interstitiumlabs.dev</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/enmanuelmejia">linkedin.com/in/enmanuelmejia</a> &nbsp;·&nbsp; <a href="https://github.com/EnmanuelMejia">github.com/EnmanuelMejia</a></p>
+<div class="topstrip">
+<div class="stat"><b id="st-rows">—</b><span>Sample rows · live count</span></div>
+<div class="stat"><b id="st-tables">5</b><span>Sample tables</span></div>
+<div class="stat"><b>600<em>+</em></b><span>Courses on platform he built &amp; operates</span></div>
+<div class="stat"><b>1,700<em>+</em></b><span>Users supported · Data Vimenca</span></div>
+<div class="stat"><b>22</b><span>Staff supervised</span></div>
+<div class="stat"><b>3.67</b><span>GPA · B.S. Business Mgmt &amp; Finance</span></div>
+</div>
+<nav class="toc">
+<a href="#dashboard">01 KPI Dashboard</a><a href="#playground">02 SQL Playground</a><a href="#optimize">03 Optimization</a>
+<a href="#dialects">04 PL/SQL · T-SQL</a><a href="#schema">05 Schema Explorer</a><a href="#migration">06 Migration</a>
+<a href="#replication">07 Replication</a><a href="#monitoring">08 Monitoring</a><a href="#coverage">09 JD Coverage Map</a><a href="#candidate">10 Candidate Record</a>
+</nav>
+</header>
+
+<section id="dashboard">
+<div class="micro pink">01 · KPI Development · Metrics Reporting · Power BI-Style Dashboard</div>
+<h2>Interactive KPI Dashboard</h2>
+<p>A Power BI-style dashboard built for this demo (HTML/SVG, same design pattern as a Power BI report: slicers → measures → visuals). All measures are computed live from the sample dataset below — change a slicer and every visual, including the bar chart, recalculates. <b style="color:#fff">Sample data.</b></p>
+<div class="row" style="align-items:end">
+<label class="micro">District<br><select id="f-district"><option value="ALL">All districts</option></select></label>
+<label class="micro">Period<br><select id="f-period"><option value="ALL">All periods (2025)</option><option value="Q1">2025 Q1</option><option value="Q2">2025 Q2</option><option value="Q3">2025 Q3</option><option value="Q4">2025 Q4</option></select></label>
+<label class="micro">Primary KPI<br><select id="f-kpi"><option value="onTime">On-time completion %</option><option value="cost">Work-order cost</option><option value="open">Open work orders</option><option value="insp">Inspection pass %</option></select></label>
+</div>
+<div class="grid" id="kpi-grid"></div>
+<div class="panel"><h3 id="chart-title">KPI by district — sample data</h3><div id="chart"></div><p class="foot" id="chart-note"></p></div>
+<div class="panel"><h3>How this maps to the JD</h3><p class="foot">KPI definition → measure logic → slicer-driven dashboard → scheduled refresh is the same workflow used in Power BI (DAX measures, district/period slicers, drill by corridor). Measures here: on-time % = closed on/before target ÷ closed; inspection pass % = PASS ÷ total inspections; backlog aging = open orders &gt; 30 days.</p></div>
+</section>
+
+<section id="playground">
+<div class="micro pink">02 · SQL Development · Query Development · Troubleshooting</div>
+<h2>SQL Playground — Executes Live</h2>
+<p>This runs a real SQLite engine (sql.js / WebAssembly, vendored with this page) against the sample schema. Edit any query and run it — results, row counts and timing are from the actual execution, not canned output. <b style="color:#fff">Sample data.</b> Engine status: <span id="sql-status" class="micro pink">loading…</span></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0" id="presets"></div>
+<textarea id="sql-input" spellcheck="false">SELECT d.name AS district, COUNT(*) AS work_orders,
+  ROUND(SUM(w.cost),0) AS total_cost,
+  ROUND(AVG(w.cost),0) AS avg_cost
+FROM work_orders w JOIN districts d ON d.district_id = w.district_id
+GROUP BY d.name ORDER BY total_cost DESC;</textarea>
+<div style="margin:10px 0"><button id="run-sql">▶ Run query</button> <span class="micro" id="run-meta"></span></div>
+<div class="scroll"><table id="sql-result"><thead></thead><tbody><tr><td>Press Run — results appear here.</td></tr></tbody></table></div>
+<p class="foot">Try it: change <code>ORDER BY total_cost DESC</code> to <code>ASC</code>, add <code>WHERE w.priority='HIGH'</code>, or break the SQL — the real engine error will be shown. That is the point: this is a working database, not a screenshot.</p>
+</section>
+
+<section id="optimize">
+<div class="micro pink">03 · Process Build — A3 · Query Optimization, Step by Step</div>
+<h2>Optimization: Naive vs. Optimized</h2>
+<p>Mechanism built step-by-step (Pattern A3 — Process Build). Step through the build; the final readouts are <b style="color:#fff">real</b>: both queries execute against the live sample database, timing is measured in your browser, and plans come from SQLite <code>EXPLAIN QUERY PLAN</code>.</p>
+<div id="opt-steps"></div>
+<div style="margin:10px 0"><button id="opt-prev">← Prev step</button> <button id="opt-next">Next step →</button> <button id="opt-run">Run both &amp; measure</button></div>
+<div class="progress"><i id="opt-bar" style="width:14%"></i></div>
+<div class="row">
+<div class="panel"><h3>Naive query</h3><pre id="naive-sql"></pre><div class="micro">Measured time</div><div class="badge" id="naive-time">—</div><div class="micro" style="margin-top:10px">Execution plan</div><pre id="naive-plan">Run to see plan</pre></div>
+<div class="panel"><h3>Optimized query</h3><pre id="opt-sql"></pre><div class="micro">Measured time</div><div class="badge" style="color:var(--pink)" id="opt-time">—</div><div class="micro" style="margin-top:10px">Execution plan</div><pre id="opt-plan">Run to see plan</pre></div>
+</div>
+<p class="foot" id="opt-verdict">Verdict appears after a run — computed from the two measured times and plans above.</p>
+</section>
+
+<section id="dialects">
+<div class="micro pink">04 · Oracle PL/SQL &amp; Microsoft T-SQL — Guided Traces (Honest Label)</div>
+<h2>PL/SQL &amp; T-SQL — Process Build Traces</h2>
+<div class="callout"><b>What executes vs. what is traced:</b> SQLite (Section 02) executes live in-browser. Oracle and SQL Server engines cannot run in a browser page, so the two blocks below are <b>guided step-through traces</b> of real dialect code — each step highlights a line, explains it, and the final result tables are <b>computed in JavaScript from the same sample dataset</b> (identical logic, identical numbers). Nothing pretends to be an Oracle/SQL Server engine.</div>
+<div class="row">
+<div class="panel"><h3>Oracle PL/SQL — Cursor + bulk aggregation</h3><pre id="plsql-code"></pre>
+<div><button id="pl-prev">← Prev</button> <button id="pl-next">Step →</button></div><p id="pl-note" class="foot"></p><div class="scroll" id="pl-result"></div></div>
+<div class="panel"><h3>SQL Server T-SQL — Stored procedure, TRY/CATCH, transaction</h3><pre id="tsql-code"></pre>
+<div><button id="ts-prev">← Prev</button> <button id="ts-next">Step →</button></div><p id="ts-note" class="foot"></p><div class="scroll" id="ts-result"></div></div>
+</div>
+</section>
+
+<section id="schema">
+<div class="micro pink">05 · Schema Design · Data Dictionaries</div>
+<h2>Schema Explorer — Sample Database</h2>
+<p>Click any table in the ER diagram. The data-dictionary panel shows its columns, types, keys and purpose — the documentation discipline a DBA maintains for every production schema. <b style="color:#fff">Sample data / sample schema, modeled on transportation asset management.</b></p>
+<div class="row">
+<div style="flex:1 1 520px"><svg id="er" viewBox="0 0 640 430" width="100%" role="img" aria-label="ER diagram of sample database"></svg></div>
+<div class="panel" style="flex:1 1 340px;margin:0"><h3 id="dd-title">Data dictionary — select a table</h3><p class="foot" id="dd-purpose"></p><table id="dd-table"><thead><tr><th>Column</th><th>Type</th><th>Key</th><th>Notes</th></tr></thead><tbody></tbody></table><p class="micro" id="dd-rows"></p></div>
+</div>
+</section>
+
+<section id="migration">
+<div class="micro pink">06 · Tracer Tour — A2 · Database Migration Runbook</div>
+<h2>Migration Runbook — Tracer Tour</h2>
+<p>A dense runbook artifact, toured step-by-step (Pattern A2 — Tracer Tour). Advance the tracer: each stop names the action, its verification check, and the failure/rollback rule. Rollback point is explicit — step 4 is the last safe exit.</p>
+<div id="mig-steps"></div>
+<div style="margin:10px 0"><button id="mig-prev">← Prev</button> <button id="mig-next">Next step →</button> <span class="micro" id="mig-count"></span></div>
+<div class="progress"><i id="mig-bar"></i></div><div class="callout" id="mig-callout"></div>
+</section>
+
+<section id="replication">
+<div class="micro pink">07 · Tracer Tour — A2 · Replication &amp; SQL Distributor Maintenance</div>
+<h2>Replication Topology + Distributor Maintenance</h2>
+<svg id="repl" viewBox="0 0 900 250" width="100%" role="img" aria-label="Replication topology"></svg>
+<div id="rep-steps"></div>
+<div style="margin:10px 0"><button id="rep-prev">← Prev</button> <button id="rep-next">Next step →</button> <span class="micro" id="rep-count"></span></div>
+<div class="callout" id="rep-callout"></div>
+<p class="foot">SQL Server transactional replication vocabulary used precisely: Publisher → Distributor (distribution database, Log Reader &amp; Distribution Agents) → Subscribers. Maintenance = agent history cleanup, undistributed-command monitoring, snapshot retention, and re-initialization criteria — each step above is a real check an FDOT DBA would run, with its threshold.</p>
+</section>
+
+<section id="monitoring">
+<div class="micro pink">08 · Performance Monitoring · Troubleshooting</div>
+<h2>Performance-Monitoring Checklist</h2>
+<p>Work the checklist. Each item carries the monitoring query behind it — <b>Load in playground</b> sends that query to Section 02 and runs it live against the sample database. Progress is counted for real.</p>
+<div id="checks"></div><p class="micro pink" id="check-count"></p>
+<div class="panel"><h3>Collaboration &amp; project support — how this demo evidences it</h3><p class="foot">Sections 06–08 are written as team artifacts: runbooks with checks and rollback points, thresholds a vendor or teammate can execute without the author in the room, and monitoring queries pasted into tickets. That is the working style behind the candidate record in Section 10 — vendor coordination, patching/deployment support, alert triage, and mentoring junior staff through documented procedures rather than tribal knowledge.</p></div>
+</section>
+
+<section id="coverage">
+<div class="micro pink">09 · JD Coverage Map — Every Line, Mapped</div>
+<h2>JD Coverage Map</h2>
+<p class="foot">Source: Genius Road / FDOT posting as forwarded 2026-10-15. Each JD line → the demo element that demonstrates it. Nothing is claimed by assertion alone.</p>
+<table><thead><tr><th style="width:44%">JD line (abridged)</th><th>Demonstrated by</th></tr></thead><tbody id="coverage-body"></tbody></table>
+</section>
+
+<section id="candidate">
+<div class="micro pink">10 · Candidate Record — Truthful Framing</div>
+<h2>Enmanuel D. Mejia</h2>
+<div class="grid">
+<div class="cell"><b class="big">2021–26</b><span class="micro">IT Operations Engineer II · Data Vimenca</span><p class="foot">1,700+ users, 22 staff supervised, automation, SLA metrics &amp; reporting, disaster recovery operations.</p></div>
+<div class="cell"><b class="big">Intel</b><span class="micro">SQL-Based Analysis</span><p class="foot">SQL-based cost and SOX analysis — data integrity, reconciliation, reporting accuracy.</p></div>
+<div class="cell"><b class="big">Founder</b><span class="micro">Interstitium Labs</span><p class="foot">Designed, built and operates a 671+ course platform and its database-backed systems — schema, queries, dashboards, deploys.</p></div>
+<div class="cell"><b class="big">B.S.</b><span class="micro">Business Mgmt &amp; Finance · 3.67 GPA</span><p class="foot">Degree plus 5+ years of IT operations / database-backed systems experience — the JD's “or equivalent professional experience” path, evidenced by the working artifacts above rather than asserted years in a dedicated DBA title.</p></div>
+</div>
+<p class="foot">Honest note on fit: where the JD asks for deeper dedicated-DBA tenure than this record holds, this demo demonstrates the skill directly — live queries, an optimization pair with measured plans, a modeled schema with its data dictionary, and executable runbooks — so the evaluation can rest on artifacts, not adjectives.</p>
+<p><a href="https://enmanueldmejia.com">enmanueldmejia.com</a> · <a href="https://interstitiumlabs.dev">interstitiumlabs.dev</a> · <a href="https://linkedin.com/in/enmanuelmejia">LinkedIn</a> · <a href="https://github.com/EnmanuelMejia">GitHub</a></p>
+</section>
+<p class="foot" style="padding-top:24px">SAMPLE DATA NOTICE — All FDOT-flavored data on this page is synthetic sample data generated in-browser for demonstration; it is not FDOT data and makes no claim about any real district, asset, or work order. Visual language: Mika Standard (pure-black void, paper-white hairlines, sole accent #e8a7bf). Patterns: A2 Tracer Tour, A3 Process Build.</p>
+</div>
+<script src="sql-wasm.js"></script>
+<script>
+
+/* ============ SAMPLE DATASET — one dataset, used by every component ============ */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(20251015), pick=a=>a[Math.floor(R()*a.length)], ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+const DISTRICTS=[[1,'District 1 — Bartow','Southwest'],[2,'District 2 — Lake City','Northeast'],[3,'District 3 — Chipley','Northwest'],[4,'District 4 — Fort Lauderdale','Southeast'],[5,'District 5 — DeLand / Ocoee','Central'],[6,'District 6 — Miami','South'],[7,'District 7 — Tampa','West Central']];
+const TYPES=['BRIDGE','PAVEMENT','SIGNAL','SIGN','DRAINAGE','GUARDRAIL'], CORR=['I-4','SR-50','SR-429','US-441','I-75','SR-408','SR-417','US-192'];
+const ASSETS=[]; for(let i=1;i<=56;i++){ASSETS.push({id:i,type:pick(TYPES),district:ri(1,7),corridor:pick(CORR),year:ri(1988,2023),cond:ri(42,98),status:pick(['IN SERVICE','IN SERVICE','IN SERVICE','MONITOR','CRITICAL'])})}
+const WOT=['REPAIR','INSPECTION FOLLOW-UP','PREVENTIVE MAINT.','EMERGENCY','UPGRADE'], PRI=['LOW','MEDIUM','HIGH','CRITICAL'];
+const WO=[]; for(let i=1;i<=180;i++){const a=pick(ASSETS),m=ri(1,12),d=ri(1,28),open=`2025-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,st=pick(['CLOSED','CLOSED','CLOSED','OPEN','IN PROGRESS']),dur=ri(2,45),closed=st==='CLOSED'?new Date(new Date(open).getTime()+dur*864e5).toISOString().slice(0,10):null;WO.push({id:1000+i,asset:a.id,district:a.district,type:pick(WOT),priority:pick(PRI),status:st,opened:open,closed,cost:ri(450,68500),crew:'CREW-'+ri(1,14),target:ri(14,30)})}
+const INSP=[]; const INSPN=['J. Alvarez','M. Chen','R. Okafor','T. Nguyen','S. Patel','K. Brooks']; for(let i=1;i<=120;i++){const a=pick(ASSETS),m=ri(1,12);INSP.push({id:5000+i,asset:a.id,inspector:pick(INSPN),date:`2025-${String(m).padStart(2,'0')}-${String(ri(1,28)).padStart(2,'0')}`,score:a.cond+ri(-8,4),result:pick(['PASS','PASS','PASS','FAIL','CONDITIONAL']),defects:ri(0,6)})}
+const SCHEMA={
+ districts:{purpose:'FDOT district reference — the geographic / organizational partition every fact rolls up to.',rows:DISTRICTS.length,cols:[['district_id','INTEGER','PK',''],['name','TEXT','','District + HQ city'],['region','TEXT','','Florida region']]},
+ assets:{purpose:'Transportation assets under management (bridges, pavement, signals…). Condition drives inspection and work-order priority.',rows:ASSETS.length,cols:[['asset_id','INTEGER','PK',''],['asset_type','TEXT','','BRIDGE / PAVEMENT / SIGNAL / SIGN / DRAINAGE / GUARDRAIL'],['district_id','INTEGER','FK → districts','Owning district'],['corridor','TEXT','','Route / corridor'],['install_year','INTEGER','','Age analysis'],['condition_score','INTEGER','CHECK 0–100','Latest assessed condition'],['status','TEXT','','IN SERVICE / MONITOR / CRITICAL']]},
+ work_orders:{purpose:'Maintenance work orders — the operational fact table for cost, backlog, SLA and KPI reporting.',rows:WO.length,cols:[['wo_id','INTEGER','PK',''],['asset_id','INTEGER','FK → assets',''],['district_id','INTEGER','FK → districts','Denormalized for reporting'],['wo_type','TEXT','','REPAIR / PREVENTIVE MAINT. / EMERGENCY …'],['priority','TEXT','','LOW / MEDIUM / HIGH / CRITICAL'],['status','TEXT','','OPEN / IN PROGRESS / CLOSED'],['opened_date','DATE','','ISO date, indexed in §03'],['closed_date','DATE','NULL if open','On-time = closed − opened ≤ target_days'],['cost','NUMERIC','','Actual cost (sample)'],['crew','TEXT','','Assigned crew'],['target_days','INTEGER','','SLA target']]},
+ inspections:{purpose:'Inspection events and outcomes — data-integrity partner to assets.condition_score.',rows:INSP.length,cols:[['insp_id','INTEGER','PK',''],['asset_id','INTEGER','FK → assets',''],['inspector','TEXT','',''],['insp_date','DATE','',''],['score','INTEGER','0–100',''],['result','TEXT','','PASS / FAIL / CONDITIONAL'],['defects','INTEGER','','Defect count found']]},
+ crews:{purpose:'(Reference view in this demo) Crews are carried as work_orders.crew; in production this normalizes to its own table — noted honestly rather than modeled silently.',rows:14,cols:[['crew','TEXT','PK','CREW-01 … CREW-14'],['home_district','INTEGER','FK → districts','Production design']]}};
+document.getElementById('st-rows').textContent=(DISTRICTS.length+ASSETS.length+WO.length+INSP.length).toLocaleString();
+/* ============ DASHBOARD ============ */
+const fd=document.getElementById('f-district'); DISTRICTS.forEach(d=>{const o=document.createElement('option');o.value=d[0];o.textContent=d[1];fd.appendChild(o)});
+function filtered(){const dv=fd.value,pv=document.getElementById('f-period').value;const q=pv==='ALL'?null:{Q1:[1,3],Q2:[4,6],Q3:[7,9],Q4:[10,12]}[pv];const inm=s=>!q||( +s.slice(5,7)>=q[0]&&+s.slice(5,7)<=q[1]);return{wo:WO.filter(w=>(dv==='ALL'||w.district==dv)&&inm(w.opened)),insp:INSP.filter(x=>inm(x.date)&&(dv==='ALL'||ASSETS.find(a=>a.id===x.asset).district==dv))}}
+function renderDash(){const{wo,insp}=filtered();const closed=wo.filter(w=>w.status==='CLOSED');const onT=closed.filter(w=>(new Date(w.closed)-new Date(w.opened))/864e5<=w.target).length;const open=wo.filter(w=>w.status!=='CLOSED');const aged=open.filter(w=>(new Date('2025-12-31')-new Date(w.opened))/864e5>30).length;const cost=wo.reduce((s,w)=>s+w.cost,0);const pass=insp.filter(x=>x.result==='PASS').length;
+const kpis=[[(closed.length?Math.round(100*onT/closed.length):0)+'%','On-time completion'],['$'+cost.toLocaleString(),'Work-order cost · filtered'],[open.length,'Open work orders'],[(insp.length?Math.round(100*pass/insp.length):0)+'%','Inspection pass rate'],[aged,'Backlog aged > 30 days'],[wo.length,'Work orders in scope']];
+document.getElementById('kpi-grid').innerHTML=kpis.map(k=>`<div class="cell"><b class="big">${k[0]}</b><span class="micro">${k[1]}</span></div>`).join('');
+const k=document.getElementById('f-kpi').value;const per=DISTRICTS.map(d=>{const w=WO.filter(x=>x.district===d[0]),c=w.filter(x=>x.status==='CLOSED'),o=c.filter(x=>(new Date(x.closed)-new Date(x.opened))/864e5<=x.target).length,ins=INSP.filter(x=>ASSETS.find(a=>a.id===x.asset).district===d[0]);return{label:'D'+d[0],v:k==='cost'?w.reduce((s,x)=>s+x.cost,0):k==='open'?w.filter(x=>x.status!=='CLOSED').length:k==='insp'?(ins.length?Math.round(100*ins.filter(x=>x.result==='PASS').length/ins.length):0):(c.length?Math.round(100*o/c.length):0)}});
+const max=Math.max(...per.map(x=>x.v),1),W=900,H=230,bw=W/per.length;
+document.getElementById('chart-title').textContent=({'onTime':'On-time completion % by district','cost':'Work-order cost ($) by district','open':'Open work orders by district','insp':'Inspection pass % by district'})[k]+' — sample data';
+document.getElementById('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">${per.map((x,i)=>{const h=(H-50)*x.v/max;return`<rect x="${i*bw+22}" y="${H-35-h}" width="${bw-44}" height="${h}" fill="none" stroke="#e8a7bf" stroke-width="1.5"/><text x="${i*bw+bw/2}" y="${H-42-h}" fill="#f4f1ea" font-size="15" text-anchor="middle">${k==='cost'?'$'+x.v.toLocaleString():x.v}</text><text x="${i*bw+bw/2}" y="${H-14}" fill="#9a968e" font-size="11" letter-spacing="2" text-anchor="middle">${x.label}</text>`}).join('')}</svg>`;
+document.getElementById('chart-note').textContent=`Computed live from ${WO.length} sample work orders + ${INSP.length} sample inspections. Chart always shows all districts (context); KPI tiles above respect the district/period slicers.`}
+['f-district','f-period','f-kpi'].forEach(id=>document.getElementById(id).addEventListener('change',renderDash)); renderDash();
+
+/* ============ SQL ENGINE (sql.js / SQLite WASM, vendored) ============ */
+let DB=null; const esc=s=>String(s).replace(/'/g,"''");
+initSqlJs({locateFile:f=>f}).then(SQL=>{DB=new SQL.Database();
+DB.run(`CREATE TABLE districts(district_id INTEGER PRIMARY KEY,name TEXT,region TEXT);
+CREATE TABLE assets(asset_id INTEGER PRIMARY KEY,asset_type TEXT,district_id INTEGER REFERENCES districts,corridor TEXT,install_year INTEGER,condition_score INTEGER,status TEXT);
+CREATE TABLE work_orders(wo_id INTEGER PRIMARY KEY,asset_id INTEGER REFERENCES assets,district_id INTEGER REFERENCES districts,wo_type TEXT,priority TEXT,status TEXT,opened_date TEXT,closed_date TEXT,cost REAL,crew TEXT,target_days INTEGER);
+CREATE TABLE inspections(insp_id INTEGER PRIMARY KEY,asset_id INTEGER REFERENCES assets,inspector TEXT,insp_date TEXT,score INTEGER,result TEXT,defects INTEGER);`);
+DISTRICTS.forEach(d=>DB.run(`INSERT INTO districts VALUES(${d[0]},'${esc(d[1])}','${esc(d[2])}')`));
+ASSETS.forEach(a=>DB.run(`INSERT INTO assets VALUES(${a.id},'${a.type}',${a.district},'${a.corridor}',${a.year},${a.cond},'${a.status}')`));
+WO.forEach(w=>DB.run(`INSERT INTO work_orders VALUES(${w.id},${w.asset},${w.district},'${w.type}','${w.priority}','${w.status}','${w.opened}',${w.closed?`'${w.closed}'`:'NULL'},${w.cost},'${w.crew}',${w.target})`));
+INSP.forEach(x=>DB.run(`INSERT INTO inspections VALUES(${x.id},${x.asset},'${esc(x.inspector)}','${x.date}',${x.score},'${x.result}',${x.defects})`));
+document.getElementById('sql-status').textContent='LIVE — SQLite engine ready, '+WO.length+' sample work orders loaded';}).catch(e=>{document.getElementById('sql-status').textContent='ENGINE FAILED TO LOAD: '+e.message});
+const PRESETS={
+'KPI by district':document.getElementById('sql-input').value,
+'Backlog aging':`SELECT priority, COUNT(*) AS open_orders FROM work_orders WHERE status != 'CLOSED' GROUP BY priority ORDER BY COUNT(*) DESC;`,
+'Data integrity — assets never inspected':`SELECT a.asset_id, a.asset_type, a.corridor, a.condition_score FROM assets a LEFT JOIN inspections i ON i.asset_id = a.asset_id WHERE i.insp_id IS NULL ORDER BY a.condition_score ASC;`,
+'Top corridors by cost':`SELECT a.corridor, COUNT(*) AS orders, ROUND(SUM(w.cost),0) AS total_cost FROM work_orders w JOIN assets a ON a.asset_id=w.asset_id GROUP BY a.corridor ORDER BY total_cost DESC LIMIT 5;`,
+'Failed inspections':`SELECT i.insp_date, a.asset_type, a.corridor, i.score, i.defects, i.inspector FROM inspections i JOIN assets a ON a.asset_id=i.asset_id WHERE i.result='FAIL' ORDER BY i.insp_date;`};
+const pr=document.getElementById('presets'); Object.keys(PRESETS).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{document.getElementById('sql-input').value=PRESETS[k];runSQL()};pr.appendChild(b)});
+function execSQL(q){const t0=performance.now();const res=DB.exec(q);const ms=performance.now()-t0;return{res,ms}}
+function renderResult(res,ms,meta){const th=document.querySelector('#sql-result thead'),tb=document.querySelector('#sql-result tbody');if(!res.length){th.innerHTML='';tb.innerHTML='<tr><td>(no result set — statement executed)</td></tr>'}else{const r=res[0];th.innerHTML='<tr>'+r.columns.map(c=>`<th>${c}</th>`).join('')+'</tr>';tb.innerHTML=r.values.map(row=>'<tr>'+row.map(v=>`<td>${v===null?'<span style="color:#777">NULL</span>':v}</td>`).join('')+'</tr>').join('');meta.textContent=`${r.values.length} rows · ${ms.toFixed(1)} ms · live SQLite execution`}}
+function runSQL(){const meta=document.getElementById('run-meta');if(!DB){meta.textContent='Engine still loading…';return}try{const{res,ms}=execSQL(document.getElementById('sql-input').value);renderResult(res,ms,meta)}catch(e){document.querySelector('#sql-result tbody').innerHTML=`<tr><td style="color:var(--pink)">ENGINE ERROR: ${e.message} — real error from the live engine, as in production troubleshooting.</td></tr>`;meta.textContent='error'}}
+document.getElementById('run-sql').onclick=runSQL;
+/* ============ OPTIMIZATION (Process Build) ============ */
+const NAIVE=`SELECT COUNT(*) AS orders, SUM(cost) AS july_closed_cost
+FROM work_orders
+WHERE substr(opened_date, 6, 2) = '07'      -- function on column: non-sargable
+  AND status LIKE '%CLOS%';                 -- leading wildcard: cannot seek`;
+const OPT=`SELECT COUNT(*) AS orders, SUM(cost) AS july_closed_cost
+FROM work_orders
+WHERE opened_date >= '2025-07-01'           -- sargable range
+  AND opened_date <  '2025-08-01'
+  AND status = 'CLOSED';                    -- exact predicate → covering index seek`;
+document.getElementById('naive-sql').textContent=NAIVE; document.getElementById('opt-sql').textContent=OPT;
+const OPTSTEPS=[
+['Step 1 — Spot the anti-patterns','substr() wraps the filtered column and LIKE starts with a wildcard. Both defeat index seeks: the engine must read every row and evaluate the function per row.'],
+['Step 2 — Rewrite sargably','Replace the month-extraction with a half-open date range [2025-07-01, 2025-08-01) and the wildcard LIKE with an exact equality. Same logic, same result — now seekable.'],
+['Step 3 — Build a covering index','CREATE INDEX idx_wo_open_status ON work_orders(opened_date, status, cost) — the query is answered from the index alone, never touching the table. (Runs live when you press “Run both”.)'],
+['Step 4 — Prove it, don\'t assert it','EXPLAIN QUERY PLAN + measured timing over repeated executions, below. Plans and times are from this browser, this dataset — the honest way to close an optimization ticket.']];
+let oi=0;const od=document.getElementById('opt-steps');
+function renderOpt(){od.innerHTML=OPTSTEPS.map((s,i)=>`<div class="step ${i===oi?'active':i<oi?'done':''}"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');document.getElementById('opt-bar').style.width=((oi+1)/OPTSTEPS.length*100)+'%'}
+document.getElementById('opt-next').onclick=()=>{oi=Math.min(oi+1,3);renderOpt()};document.getElementById('opt-prev').onclick=()=>{oi=Math.max(oi-1,0);renderOpt()};renderOpt();
+document.getElementById('opt-run').onclick=()=>{if(!DB){alert('Engine still loading');return}
+ try{DB.run('DROP INDEX IF EXISTS idx_wo_open_status')}catch(e){}
+ const time=q=>{const n=300;DB.exec(q);const t0=performance.now();for(let i=0;i<n;i++)DB.exec(q);return(performance.now()-t0)/n};
+ const plan=q=>DB.exec('EXPLAIN QUERY PLAN '+q)[0].values.map(r=>r[3]).join('\n');
+ const nt=time(NAIVE); const nplan=plan(NAIVE); /* naive plan captured BEFORE the index exists */
+ DB.run('CREATE INDEX idx_wo_open_status ON work_orders(opened_date,status,cost)'); const ot=time(OPT); const oplan=plan(OPT);
+ document.getElementById('naive-time').textContent=nt.toFixed(3)+' ms / run'; document.getElementById('opt-time').textContent=ot.toFixed(3)+' ms / run';
+ document.getElementById('naive-plan').textContent=nplan; document.getElementById('opt-plan').textContent=oplan;
+ const a=DB.exec(NAIVE)[0].values, b=DB.exec(OPT)[0].values, same=JSON.stringify(a)===JSON.stringify(b);
+ document.getElementById('opt-verdict').innerHTML=`<b style="color:#fff">Verdict (computed):</b> both queries return <b style="color:#fff">${JSON.stringify(a)}</b> — identical results: <b style="color:#fff">${same}</b>. Measured speedup on this sample: <b style="color:var(--pink)">${(nt/Math.max(ot,0.001)).toFixed(1)}×</b> (naive ÷ optimized) (${nt.toFixed(3)} ms vs ${ot.toFixed(3)} ms avg over 300 runs). On a small sample the absolute gap is tiny — the plan change (SCAN → SEARCH) is what scales to production table sizes.`};
+/* ============ DIALECT TRACES ============ */
+const PL=[["-- PL/SQL · district cost rollup (Oracle dialect)","DECLARE CURSOR c IS SELECT district_id, SUM(cost) t FROM work_orders GROUP BY district_id;","  v_id NUMBER; v_total NUMBER;","BEGIN","  FOR r IN c LOOP","    DBMS_OUTPUT.PUT_LINE('District total: ' || r.t);"],["Header + cursor declaration: explicit cursor over a GROUP BY — set-based aggregation declared once, consumed row-by-row.","Loop body: DBMS_OUTPUT emits one line per district; production code would INSERT into a report table instead.","END; — result below is the same aggregation computed from the sample dataset (identical logic)."]];
+const PLCODE=PL[0].concat(['  END LOOP;','END;']); const PLNOTES=PL[1];
+const PLMAP=[1,4,5,6]; /* step -> highlighted code line */
+let pli=0;const plc=document.getElementById('plsql-code');
+function renderPL(){plc.innerHTML=PLCODE.map((l,i)=>`<span style="${i===PLMAP[pli]?'color:var(--pink)':''}">${l.replace(/</g,'&lt;')}</span>`).join('\n');document.getElementById('pl-note').textContent=PLNOTES[Math.min(pli,PLNOTES.length-1)];if(pli>=3){const rows=DISTRICTS.map(d=>[d[1],WO.filter(w=>w.district===d[0]).reduce((s,w)=>s+w.cost,0)]);document.getElementById('pl-result').innerHTML='<table><thead><tr><th>District</th><th class="num">Total cost (computed)</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td class="num">$${r[1].toLocaleString()}</td></tr>`).join('')+'</tbody></table>'}}
+document.getElementById('pl-next').onclick=()=>{pli=Math.min(pli+1,3);renderPL()};document.getElementById('pl-prev').onclick=()=>{pli=Math.max(pli-1,0);renderPL()};renderPL();
+const TS=[["CREATE PROCEDURE dbo.usp_DistrictBacklog @DistrictId INT AS","BEGIN TRY","  BEGIN TRANSACTION;","    SELECT priority, COUNT(*) AS open_orders FROM work_orders","    WHERE district_id=@DistrictId AND status<>'CLOSED'","    GROUP BY priority ORDER BY COUNT(*) DESC;","  COMMIT TRANSACTION;","END TRY BEGIN CATCH","  IF @@TRANCOUNT>0 ROLLBACK TRANSACTION; THROW;","END CATCH;"],["Stored procedure signature: parameterized by district — no string-built SQL, no injection surface.","TRY + explicit transaction: the read runs as one consistent unit; in production this wraps the maintenance UPDATE it accompanies.","CATCH: rollback-if-open + THROW preserves the original error for the caller / SQL Agent alert — the pattern for distributor & agent jobs too.","EXEC dbo.usp_DistrictBacklog @DistrictId = 5; — District 5 is the Ocoee district. Result below computed from the sample dataset with identical logic."]];
+let tsi=0;const tsc=document.getElementById('tsql-code');tsc.textContent=TS[0].join('\n');
+const TSMAP=[0,2,8,9];function renderTS(){tsc.innerHTML=TS[0].map((l,i)=>`<span style="${i===TSMAP[tsi]?'color:var(--pink)':''}">${l.replace(/</g,'&lt;')}</span>`).join('\n');document.getElementById('ts-note').textContent=TS[1][tsi]||TS[1][TS[1].length-1];if(tsi>=3){const rows=PRI.map(p=>[p,WO.filter(w=>w.district===5&&w.status!=='CLOSED'&&w.priority===p).length]).filter(r=>r[1]>0);document.getElementById('ts-result').innerHTML='<table><thead><tr><th>Priority</th><th class="num">Open orders · District 5 (computed)</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')+'</tbody></table>'}}
+document.getElementById('ts-next').onclick=()=>{tsi=Math.min(tsi+1,3);renderTS()};document.getElementById('ts-prev').onclick=()=>{tsi=Math.max(tsi-1,0);renderTS()};renderTS();
+
+/* ============ SCHEMA EXPLORER ============ */
+const POS={districts:[20,20],assets:[240,20],work_orders:[420,170],inspections:[60,250],crews:[430,330]};
+const er=document.getElementById('er');let svg='<line x1="150" y1="60" x2="240" y2="60" stroke="#444"/><line x1="370" y1="70" x2="440" y2="180" stroke="#444"/><line x1="150" y1="70" x2="440" y2="180" stroke="#333"/><line x1="300" y1="110" x2="180" y2="260" stroke="#444"/><text x="330" y="150" fill="#9a968e" font-size="10">FK</text><text x="240" y="200" fill="#9a968e" font-size="10">FK</text>';
+Object.entries(POS).forEach(([t,p])=>{svg+=`<g class="erbox" data-t="${t}"><rect x="${p[0]}" y="${p[1]}" width="180" height="82" rx="2"/><text x="${p[0]+12}" y="${p[1]+26}" fill="#f4f1ea" font-size="14" letter-spacing="2">${t.toUpperCase()}</text><text x="${p[0]+12}" y="${p[1]+48}" fill="#9a968e" font-size="10">${SCHEMA[t].rows} sample rows</text><text x="${p[0]+12}" y="${p[1]+66}" fill="#e8a7bf" font-size="9" letter-spacing="2">CLICK FOR DICTIONARY</text></g>`});
+er.innerHTML=svg;
+function showTable(t){document.querySelectorAll('.erbox').forEach(g=>g.classList.toggle('sel',g.dataset.t===t));const s=SCHEMA[t];document.getElementById('dd-title').textContent='Data dictionary — '+t;document.getElementById('dd-purpose').textContent=s.purpose;document.querySelector('#dd-table tbody').innerHTML=s.cols.map(c=>`<tr><td><code>${c[0]}</code></td><td>${c[1]}</td><td>${c[2]?`<span class="tag grey">${c[2]}</span>`:''}</td><td>${c[3]}</td></tr>`).join('');document.getElementById('dd-rows').textContent=s.rows+' rows in sample dataset · SAMPLE DATA'}
+er.querySelectorAll('.erbox').forEach(g=>g.onclick=()=>showTable(g.dataset.t)); showTable('work_orders');
+/* ============ TOURS (Tracer Tour A2) ============ */
+function tour(steps,boxId,barId,callId,cntId,prevId,nextId){let i=0;const box=document.getElementById(boxId);function r(){box.innerHTML=steps.map((s,j)=>`<div class="step ${j===i?'active':j<i?'done':''}"><h3>Step ${j+1} — ${s[0]}</h3>${j===i?`<p>${s[1]}</p>`:''}</div>`).join('');if(barId)document.getElementById(barId).style.width=((i+1)/steps.length*100)+'%';document.getElementById(callId).innerHTML=`<span class="micro pink">Check / gate</span><br>${s2check(steps[i])}`;document.getElementById(cntId).textContent=`Step ${i+1} of ${steps.length}`}function s2check(s){return s[2]}document.getElementById(nextId).onclick=()=>{i=Math.min(i+1,steps.length-1);r()};document.getElementById(prevId).onclick=()=>{i=Math.max(i-1,0);r()};r()}
+tour([
+['Pre-flight & backup','Full backup + integrity check of source; freeze writes window agreed with operations; record row counts per table (the §05 schema — 5 tables) as the reconciliation baseline.','Gate: backup verified by RESTORE test, not by backup-success message. Counts recorded.'],
+['Schema diff & script review','Diff source vs. target schema (tables, indexes, constraints, stored procedures); every delta scripted, peer-reviewed, idempotent — never hand-edits in production.','Check: diff report is empty of unexplained deltas; scripts re-runnable.'],
+['Rehearsal on staging','Full migration rehearsed on a staging copy with production-shaped data; timing measured to size the cutover window.','Check: rehearsal duration fits the maintenance window with ≥30% margin.'],
+['Cutover — LAST SAFE ROLLBACK POINT','Writes frozen, final delta applied, target brought online read-only first. Past this step, rollback = restore-from-backup, not in-place reversal.','⚠ ROLLBACK POINT: abort here costs minutes; abort after step 5 costs a restore. Decision is explicit and logged.'],
+['Reconciliation','Row counts, checksums and KPI totals (§01 measures) compared source vs. target; sample queries from §02 rerun on target.','Gate: zero unexplained count deltas; KPI totals match to the dollar on sample scope.'],
+['Go-live & monitoring handover','Writes enabled, §08 monitoring checklist attached to the target, hypercare window with named owner and rollback criteria still in force.','Check: first monitoring cycle green; handover signed by operations + DBA.']],
+'mig-steps','mig-bar','mig-callout','mig-count','mig-prev','mig-next');
+const repl=document.getElementById('repl');repl.innerHTML=`<g><rect x="20" y="70" width="200" height="100" fill="#050505" stroke="#e8a7bf"/><text x="40" y="105" fill="#f4f1ea" font-size="14" letter-spacing="2">PUBLISHER</text><text x="40" y="130" fill="#9a968e" font-size="11">FDOT ops database</text><text x="40" y="148" fill="#9a968e" font-size="11">articles = tables §05</text></g><line x1="220" y1="120" x2="350" y2="120" stroke="#e8a7bf"/><text x="235" y="108" fill="#9a968e" font-size="10">LOG READER AGENT →</text><g><rect x="350" y="70" width="210" height="100" fill="#050505" stroke="#888"/><text x="370" y="105" fill="#f4f1ea" font-size="14" letter-spacing="2">DISTRIBUTOR</text><text x="370" y="130" fill="#9a968e" font-size="11">distribution DB · snapshots</text><text x="370" y="148" fill="#e8a7bf" font-size="11">maintenance focus ↓</text></g><line x1="560" y1="100" x2="680" y2="60" stroke="#444"/><line x1="560" y1="140" x2="680" y2="180" stroke="#444"/><text x="580" y="80" fill="#9a968e" font-size="10">DISTRIBUTION AGENT →</text><g><rect x="680" y="20" width="200" height="70" fill="#050505" stroke="#444"/><text x="700" y="50" fill="#f4f1ea" font-size="13" letter-spacing="2">SUBSCRIBER — REPORTING</text><text x="700" y="70" fill="#9a968e" font-size="11">KPI dashboard source §01</text></g><g><rect x="680" y="150" width="200" height="70" fill="#050505" stroke="#444"/><text x="700" y="180" fill="#f4f1ea" font-size="13" letter-spacing="2">SUBSCRIBER — DISTRICT</text><text x="700" y="200" fill="#9a968e" font-size="11">District 5 · Ocoee</text></g>`;
+tour([
+['Distributor health check','Distribution database size, disk headroom, and agent history reviewed; Log Reader latency (publisher → distributor) measured.','Threshold: latency < 60s sustained; distribution DB growth trended, not guessed.'],
+['Undistributed commands','sp_replmonitorsubscriptionpendingcmds / Replication Monitor: pending commands per subscription counted and aged.','Threshold: pending commands draining, not accumulating, across two consecutive checks.'],
+['Agent job maintenance','SQL Agent jobs for Log Reader + Distribution Agents: history pruned (retention policy), failed steps alerted, schedules verified after patching.','Check: no silent failures — last run status green for every replication agent.'],
+['Snapshot maintenance','Snapshot folder retention cleaned; snapshot only regenerated when schema/article changes require it — never as a first resort.','Check: snapshot age matches article-change history; disk within policy.'],
+['Re-initialization decision','If a subscriber diverges beyond command-replay repair: re-initialize from snapshot, with the §06 migration discipline (backup, window, reconciliation).','Gate: re-init is a planned event with a rollback point — not an improvisation during an outage.']],
+'rep-steps',null,'rep-callout','rep-count','rep-prev','rep-next');
+/* patch tour() for replication (no progress bar element) */
+
+/* ============ MONITORING CHECKLIST ============ */
+const CHECKS=[
+['Backlog aging — oldest open work','Orders open past SLA target hide outages in averages; surface the tail, not the mean.',`SELECT wo_id, priority, opened_date, target_days FROM work_orders WHERE status!='CLOSED' ORDER BY opened_date ASC LIMIT 10;`],
+['Integrity — assets never inspected','Referential/data-integrity sweep: childless parents and orphaned facts, run on a schedule, ticketed when non-empty.',PRESETS['Data integrity — assets never inspected']],
+['Index inventory','Know what indexes exist before optimizing anything (§03 added idx_wo_open_status when run).',`SELECT type, name, tbl_name FROM sqlite_master WHERE type IN ('index','table') ORDER BY type, name;`],
+['Row-count baseline','The reconciliation baseline from the §06 runbook — drift here is the earliest migration/replication alarm.',`SELECT 'districts', COUNT(*) FROM districts UNION ALL SELECT 'assets', COUNT(*) FROM assets UNION ALL SELECT 'work_orders', COUNT(*) FROM work_orders UNION ALL SELECT 'inspections', COUNT(*) FROM inspections;`],
+['Database integrity check','PRAGMA integrity_check — the database equivalent of "verify by restore": prove the structure, don\'t assume it.',`PRAGMA integrity_check;`],
+['Replication-lag proxy (sample)','In production: pending-command counts (§07). On this sample: high-priority open load per district — the operational pressure replication must keep current.',`SELECT district_id, COUNT(*) AS open_high_priority FROM work_orders WHERE status!='CLOSED' AND priority IN ('HIGH','CRITICAL') GROUP BY district_id ORDER BY open_high_priority DESC;`]];
+const ck=document.getElementById('checks');
+ck.innerHTML=CHECKS.map((c,i)=>`<div class="check"><input type="checkbox" id="ck${i}"><div style="flex:1"><label for="ck${i}"><b>${c[0]}</b></label><p class="foot" style="margin:4px 0">${c[1]}</p><button data-q="${i}">Load in playground ↑</button></div></div>`).join('');
+function updCk(){const n=ck.querySelectorAll('input:checked').length;document.getElementById('check-count').textContent=n+' / '+CHECKS.length+' checks complete — counted live'}
+ck.querySelectorAll('input').forEach(x=>x.onchange=updCk);updCk();
+ck.querySelectorAll('button').forEach(b=>b.onclick=()=>{document.getElementById('sql-input').value=CHECKS[+b.dataset.q][2];document.getElementById('playground').scrollIntoView({behavior:'smooth'});setTimeout(runSQL,450)});
+/* ============ JD COVERAGE MAP ============ */
+const COV=[
+['Q · Bachelor\'s degree … or equivalent professional experience','§10 Candidate Record — B.S. (3.67 GPA) + 5+ years IT operations on database-backed systems; artifacts in §02–§08 as the equivalence evidence'],
+['Q · 5 years IT: database admin, SQL procedural programming, design, enterprise environments','§02 live SQL · §04 procedural traces · §05 schema design · §10 (Data Vimenca enterprise ops, 1,700+ users)'],
+['Q · Oracle PL/SQL + SQL Server T-SQL — development, optimization, troubleshooting','§04 PL/SQL cursor trace + T-SQL procedure (TRY/CATCH/transaction), honestly labeled guided traces · §03 optimization with measured plans'],
+['Q · Migrations, schema design, data dictionaries, replication, SQL distributor maintenance','§06 migration runbook · §05 schema explorer + data dictionary · §07 replication topology + distributor maintenance tour'],
+['Q · Data analysis, KPI development, metrics reporting, Power BI dashboards','§01 Power BI-style interactive dashboard, measures computed live · §02 KPI-by-district queries'],
+['Q · Analytical / problem-solving / communication; multi-team collaboration','§06–§08 team-executable runbooks, checklists and thresholds · §09 this map'],
+['R · Develop/maintain KPIs, operational metrics, dashboards & reports','§01 — slicers, KPI tiles, district chart, measure definitions documented in-panel'],
+['R · Administer/optimize databases: migrations, distributor maintenance, replication, performance monitoring','§06 migration · §07 distributor/replication · §08 performance-monitoring checklist with live queries'],
+['R · Design/develop/optimize SQL queries, stored procedures, schemas, data structures','§02 playground · §03 optimization pair · §04 stored-procedure trace · §05 schema'],
+['R · In-depth data analysis, data integrity, business-process / trend analysis','§01 filters & trends · §02 + §08 integrity queries (assets never inspected, failed inspections)'],
+['R · Collaborate with teams & vendors: deployments, patching, hardware, alerts, troubleshooting','§06 go-live handover · §07 post-patching agent checks · §08 alert-ready checklist (narrative panel)'],
+['R · Medium/high-complexity projects; database expertise; mentor junior staff','§06 runbook as a project artifact with gates/rollback · §08 procedures written so junior staff can execute them']];
+document.getElementById('coverage-body').innerHTML=COV.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+/* default run once engine ready */
+const iv=setInterval(()=>{if(DB){runSQL();clearInterval(iv)}},600);
+</script>  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <video class="pf-footer-mark" src="https://interstitiumlabs.dev/assets/il-logo-animated.mp4" poster="https://interstitiumlabs.dev/assets/il-logo-3d-master.png" width="40" height="40" autoplay muted loop playsinline aria-label="Interstitium Labs"></video><img class="pf-footer-mark pf-footer-mark--still" src="https://interstitiumlabs.dev/assets/il-logo-3d-master.png" alt="" width="40" height="40" loading="lazy" decoding="async">
+        <span class="identity-text"><span class="identity-name">Enmanuel D. Mejia</span><span class="motto">Scientia Omnia Vincit</span></span>
+      </div>
+      <nav class="footer-nav" aria-label="Ecosystem">
+        <div>
+          <h3>Learn</h3>
+          <ul>
+            <li><a href="https://interstitiumlabs.dev/start/" rel="noopener">Start — free diagnostic</a></li>
+            <li><a href="https://interstitiumlabs.dev/enroll/" rel="noopener">Enroll — $249 · $549 · $999</a></li>
+            <li><a href="https://interstitiumlabs.dev/university/" rel="noopener">University</a></li>
+            <li><a href="https://interstitiumlabs.dev/noah/" rel="noopener">Noah AI tutor</a></li>
+            <li><a href="https://interstitiumlabs.dev/bootcamp-catalog/" rel="noopener">Bootcamps</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="https://interstitiumlabs.dev/" rel="noopener">Interstitium Labs</a></li>
+            <li><a href="https://interstitiumlabs.dev/about/" rel="noopener">About</a></li>
+            <li><a href="https://interstitiumlabs.dev/founders/" rel="noopener">Founders</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="https://github.com/EnmanuelMejia" rel="me noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/enmanuelmejia" rel="me noopener">LinkedIn</a></li>
+            <li><a href="mailto:mejiaenmanueld@gmail.com">Email</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <!-- il-fc-capture: CP-2 footer lead capture (capture-copy.md S2; funnel lane 2026-10-26) -->
+    <div class="il-fc-capture" style="max-width:560px;margin:18px auto 8px;padding:20px 18px;border:1px solid rgba(201,162,39,.35);border-radius:12px;text-align:center">
+      <h3 style="margin:0 0 8px;font-size:1.05rem;letter-spacing:.01em">Don&#8217;t guess where you stand. Measure it.</h3>
+      <p style="margin:0 0 14px;font-size:.85rem;line-height:1.55;opacity:.85">Take the free timed diagnostic &#8212; built on the Undocumented Lab engine, scored by Noah AI, gap-mapped by Genesis AI. You get a scored verdict and a personal gap map: what you know, what you don&#8217;t, and what to fix first. 671 programs &#183; 32 courses sit behind it, but the map comes first and it costs nothing.</p>
+      <form class="il-lead-footer-form" novalidate style="display:grid;gap:10px;text-align:left">
+        <div>
+          <label style="display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;margin-bottom:4px;opacity:.75">Email address</label>
+          <input class="il-lead-email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" style="width:100%;box-sizing:border-box;padding:11px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font-size:.9rem"/>
+        </div>
+        <div style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true"><input type="text" class="il-lead-hp" name="honeypot" tabindex="-1" autocomplete="off"/></div>
+        <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:.78rem;line-height:1.45;opacity:.9"><input type="checkbox" class="il-lead-consent" style="margin-top:2px"/><span>Yes &#8212; email me my verdict and full gap map, plus the 5-email teaching sequence.</span></label>
+        <div style="text-align:center"><button type="submit" class="il-lead-btn" style="display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border:0;border-radius:8px;background:#c9a227;color:#111;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;cursor:pointer">Get my verdict + gap map</button></div>
+        <p class="il-lead-msg" role="alert" hidden style="margin:0;font-size:.82rem;color:#f87171"></p>
+        <p style="margin:0;font-size:.72rem;line-height:1.5;opacity:.7">Your verdict and gap map by email, plus the 5-email teaching sequence. No spam, no data selling, unsubscribe anytime. Free means free: the Undocumented Lab and the diagnostic are free forever.</p>
+      </form>
+      <p class="il-lead-done" hidden style="margin:0;font-size:.88rem;line-height:1.55">Done &#8212; your verdict and full gap map are on their way. Check your inbox; Noah and Genesis signed it.</p>
+      <p style="margin:14px 0 0;font-size:.8rem"><a href="https://interstitiumlabs.dev/start/">Start &#8212; the free timed diagnostic</a> &#183; <a href="https://interstitiumlabs.dev/enroll/">Enroll &#8212; $249 single &#183; $549 bundle &#183; $999 lifetime</a></p>
+    </div>
+    <div class="footer-bottom">
+      <span>Created by Interstitium Labs</span>
+      <span>Engineering portfolio · <span id="year">2026</span></span>
+    </div>
+  </footer>
+<script src="https://interstitiumlabs.dev/assets/il-lead-footer.js" defer></script>
+</body></html>

@@ -1,0 +1,8 @@
+# Narration script: DevOps SuperLab
+# Style: bbg
+# STATUS: Preview — narration coming (TTS blocked)
+
+Narrator: Narrator: The DevOps SuperLab — real infrastructure, real scenarios.
+
+Narrator: Narrator: Layer by layer — build the entire stack with your own hands.
+

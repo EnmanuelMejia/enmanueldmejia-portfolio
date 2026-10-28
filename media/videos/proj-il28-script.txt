@@ -1,0 +1,8 @@
+# Narration script: IL-28 · DevSecOps Mastery
+# Style: fireship
+# STATUS: Preview — narration coming (TTS blocked)
+
+Narrator: Narrator: IL-28 forges production-grade DevSecOps engineers.
+
+Narrator: Narrator: Ship fast and secure — every stage guarded, every deploy verified.
+

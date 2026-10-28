@@ -1,0 +1,8 @@
+1
+00:00:02,000 --> 00:00:05,000
+RHEL AI and Systems Fabric: bare-metal RHEL 10
+
+2
+00:00:05,000 --> 00:00:08,000
+From silicon to AI — every layer reproducible
+

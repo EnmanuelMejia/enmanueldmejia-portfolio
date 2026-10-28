@@ -1,0 +1,8 @@
+# Narration script: LPS Enrollment Analysis
+# Style: primer
+# STATUS: Preview — narration coming (TTS blocked)
+
+Narrator: Narrator: Real public data. Real analysis. Real impact.
+
+Narrator: Narrator: Trends, demographics, projections — data that serves students.
+

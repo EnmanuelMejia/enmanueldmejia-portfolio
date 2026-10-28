@@ -1,0 +1,8 @@
+# Narration script: RHEL AI & Systems Fabric
+# Style: primer
+# STATUS: Preview — narration coming (TTS blocked)
+
+Narrator: Narrator: Bare-metal RHEL 10 — engineered for AI workloads and security labs.
+
+Narrator: Narrator: Recovery-first. Every layer defined as code, rebuildable in hours.
+

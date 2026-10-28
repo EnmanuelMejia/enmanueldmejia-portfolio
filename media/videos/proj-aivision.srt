@@ -1,0 +1,8 @@
+1
+00:00:02,000 --> 00:00:05,000
+AI Vision Deck: end-to-end AI automation architecture
+
+2
+00:00:05,000 --> 00:00:08,000
+See → Understand → Act — full automation loop
+

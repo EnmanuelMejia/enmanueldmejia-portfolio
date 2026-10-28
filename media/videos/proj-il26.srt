@@ -1,0 +1,8 @@
+1
+00:00:02,000 --> 00:00:05,000
+IL-26: Senior Data Analyst certification prep
+
+2
+00:00:05,000 --> 00:00:08,000
+Raw data becomes senior-level insights
+
